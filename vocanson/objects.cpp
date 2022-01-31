@@ -17,8 +17,15 @@ void Fragment::createFragment(int newX, int newY) {
 
 void Fragment::printAndNext(SDL_Renderer* renderer, int angle) {
   if (next != NULL) {
-    this-> next-> printAndNext(renderer, 90*((this->x-this->next->x-1)*(this->x-this->next->x)+this->y-this->next->y));
-    printImgOnRenderer("../sprites/body_c.png", renderer, {this->x, this->y}, angle);
+    // formule compliquée pour avoir le prochain angle en fonction des coordonnées
+    int nextAngle = 90*((this->x-this->next->x-1)*(this->x-this->next->x)+this->y-this->next->y);
+    if (nextAngle != angle) {
+      printImgOnRenderer("../sprites/L_body_c.png", renderer, {this->x, this->y}, angle);
+      this-> next-> printAndNext(renderer, nextAngle);
+    } else {
+      printImgOnRenderer("../sprites/body_c.png", renderer, {this->x, this->y}, angle);
+      this-> next-> printAndNext(renderer, nextAngle);
+    }
   } else {
     printImgOnRenderer("../sprites/tail_c.png", renderer, {this->x, this->y}, angle);
   }
