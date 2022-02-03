@@ -6,7 +6,7 @@ class Application{
 public:
     Application();
     ~Application();
-    void appLddoop();
+    void appLoop();
     void appInit();
 private:
     MainWindow main_window;
@@ -16,6 +16,7 @@ private:
     Snake* Nico;
     Fruit* Apple;
     Uint32 frame_rate;
+    Uint32 snake_rate;
     int dir = 0; // Snake next direction
     int count = 0; // How many cases the snake has moved forward
-}
+};
